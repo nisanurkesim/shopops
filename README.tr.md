@@ -101,7 +101,7 @@ Demo videosu: [youtu.be/MgxPlWBEE-w](https://youtu.be/MgxPlWBEE-w). Canlı demo 
 Demo hakkında:
 
 - Proje belgesi demo için küçük bir veritabanı istediği için canlı demo müşterilerin %30'uyla çalışır. Bu README'deki sonuçlar ise tam veriyle ölçüldü. Bu yüzden demoda sipariş sayısı ve GMV gibi toplamlar yaklaşık üçte bir kadar çıkar; oranlar ise yakın kalır (genel geç teslim oranı ikisinde de 0,0672).
-- Demo ücretsiz Gemini kotasıyla çalışır. Ziyaretçi başına 15 soru sorulabilir; kota dolarsa Türkçe bir uyarı çıkar.
+- Demo ücretsiz Gemini kotasıyla çalışır. Oturum başına 15 soru sorulabilir; kota dolarsa Türkçe bir uyarı çıkar.
 - 12 saat ziyaret almayan demo uykuya geçer. Açan kişi Streamlit'in "uyandır" sayfasını görür; düğmeye basınca demo birkaç dakika içinde açılır.
 - Onaylanan iade talepleri ziyaretçiler arasında taşınmaz: her yeni oturum, iade talebi olmadan başlar.
 
@@ -370,13 +370,21 @@ logs/                        agent log'u ve temsilci kuyruğu (repoda yok)
 - Ücretsiz katmanda API sık sık yoğun; cevaplar 20-60 saniye sürebiliyor.
 - Temsilci kuyruğu yerel bir dosya, gerçek bir destek sistemi değil.
 - Ops Data Agent 8 ops sorusunun birinde (O6) yanlış sonuç buldu.
-- Demo örneklemle çalışıyor ve ziyaretçi başına 15 soruyla sınırlı.
+- Demo örneklemle çalışıyor ve oturum başına 15 soruyla sınırlı.
 - Demoda iki ziyaretçi aynı anda girerse, yeni gelenin oturumu diğerinin onayladığı iade talebini siler. Her ziyaretçiye ayrı veritabanı vermek daha temiz bir çözüm olurdu.
 - Demoda giriş yok: Müşteri ve Operasyon düğmeleri girişin yerini tutuyor, herkes iki tarafı da açabiliyor. Operasyon tarafı SQL ile sipariş düzeyinde satırları da okuyabiliyor (yazamıyor). Gerçek kullanımda rol giriş sisteminden gelir ve bu erişim yetkiyle sınırlanır. Müşteri, sipariş ve yorum numaraları ile müşteri posta kodu sonuçta gizleniyor; şehir, eyalet ve tek tek siparişlerin tarih, tutar ve puanı görülebiliyor.
 
 ## Yol haritası
 
-- **Tamamlandı:** temiz kurulum testi ve `v1.0` tag'i (25 Ekim 2026).
+Teslim edilen sürüm `v1.1` tag'indedir.
+
+**İleriki hedefler**
+- Her demo ziyaretçisine ayrı veritabanı kopyası. Böylece iki ziyaretçi aynı anda girdiğinde biri diğerinin iade talebini silmez.
+- Soru sınırını tarayıcı oturumu yerine sunucu tarafında tutmak. Şu an sayfayı yenileyen biri sınırı sıfırlayıp ücretsiz kotayı bitirebilir.
+- Gerçek giriş sistemi: rol düğmeden değil girişten gelsin, operasyon tarafının SQL erişimi yetkiye göre daralsın.
+- Review Insight Agent (proje belgesinin İleri seviyesi): Portekizce yorumlardan tema, Türkçe özet ve alıntı. Router bu sınıfı zaten ayırıyor; agent'ın yazma tool'u olmayacak.
+- Daha büyük golden set (belgenin önerdiği 40 soru) ve her vakayı birkaç kez çalıştırıp sonuçların ne kadar oynadığını göstermek.
+- Docker: `docker compose up` ile tek komutla kurulum.
 
 ## Yapay zekâ desteği
 

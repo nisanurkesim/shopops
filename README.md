@@ -102,7 +102,7 @@ Demo video (in Turkish): [youtu.be/MgxPlWBEE-w](https://youtu.be/MgxPlWBEE-w). I
 About the demo:
 
 - The project brief asks for a small database on the demo server, so the live demo works with 30% of the customers. The results in this README were measured on the full data. That is why totals such as order counts and GMV come out at about a third in the demo, while rates stay close (the overall late delivery rate is 0.0672 in both).
-- The demo runs on a free Gemini quota: each visitor can ask 15 questions. If the quota is used up, a Turkish message says so.
+- The demo runs on a free Gemini quota: each session can ask 15 questions. If the quota is used up, a Turkish message says so.
 - After 12 hours without visitors the demo goes to sleep. Visitors then see Streamlit's own "wake up" page; after the button the demo starts again in a few minutes.
 - Approved return requests do not carry over between visitors: every new session starts without return requests.
 
@@ -371,13 +371,21 @@ logs/                        agent log and handover queue (not in the repository
 - On the free tier the API is often busy, so answers can take 20-60 seconds.
 - The handover queue is a local file, not a real support system.
 - The Ops Data Agent got 1 of 8 ops questions wrong (O6).
-- The demo runs on a sample and allows 15 questions per visitor.
+- The demo runs on a sample and allows 15 questions per session.
 - In the demo, when two visitors are online at the same time, a new session removes the return request the other one approved. Giving every visitor their own database copy would be cleaner.
 - The demo has no login: the Customer and Operations buttons stand in for it, and anyone can open both sides. The operations side can also read order-level rows with SQL (it cannot write). In real use the role comes from the login system and this access is limited by permissions. Customer, order and review ids and the customer zip code are hidden in the result; the city, the state and the date, amount and score of single orders can be seen.
 
 ## Roadmap
 
-- **Done:** clean install test and the `v1.0` tag (25 October 2026).
+The submitted version is the `v1.1` tag.
+
+**Next goals**
+- A separate database copy for every demo visitor, so that when two visitors are online at the same time, one does not remove the other's return request.
+- Keep the question limit on the server instead of in the browser session. Today, reloading the page resets the limit, and someone could use up the free quota.
+- A real login: the role comes from the login instead of a button, and the operations side's SQL access is limited by permissions.
+- Review Insight Agent (Advanced level of the project brief): themes, a Turkish summary and quotes from the Portuguese reviews. The router already separates this class; the agent will have no write tool.
+- A larger golden set (the 40 questions the brief suggests), and running each case several times to show how much the results vary.
+- Docker: setup with one command, `docker compose up`.
 
 ## AI assistance
 
