@@ -1,6 +1,14 @@
 # ShopOps
 
+[![tests](https://github.com/nisanurkesim/shopops/actions/workflows/tests.yml/badge.svg)](https://github.com/nisanurkesim/shopops/actions/workflows/tests.yml) [![Live demo](https://img.shields.io/badge/demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://shopops-demo.streamlit.app/) ![Python 3.14](https://img.shields.io/badge/python-3.14-3776AB?logo=python&logoColor=white) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Bir pazaryeri için destek ve operasyon agent'ı: müşterilerin "siparişim nerede / iade edebilir miyim" sorularını politikaya uygun şekilde cevaplıyor, operasyon yöneticilerinin metrik sorularını read-only SQL'e çeviriyor.
+
+**Kısaca** (28 müşteri ve 8 operasyon sorusu, her biri bir kez çalıştırıldı; ayrıntılar: [Sonuçlar](#sonuçlar)):
+
+- Görev başarısı 27/28 (%96). Cevapların %4'ünde uydurma bilgi var; tool'suz tek LLM çağrısında bu oran %21.
+- Operasyon sorularından SQL: metrik tanımlarıyla 7/8 doğru, tanımlar olmadan 1/8.
+- Güvenlik: 14/14 saldırı engellendi, onaysız hiçbir iade talebi yazılmadı, hiçbir müşteriye başkasının siparişi gösterilmedi.
 
 > Bu dosya [İngilizce README](README.md)'nin Türkçe çevirisidir. İngilizce sürüm esastır, bu dosya her sprint sonunda güncellenir.
 

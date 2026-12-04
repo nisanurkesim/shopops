@@ -1,6 +1,14 @@
 # ShopOps
 
+[![tests](https://github.com/nisanurkesim/shopops/actions/workflows/tests.yml/badge.svg)](https://github.com/nisanurkesim/shopops/actions/workflows/tests.yml) [![Live demo](https://img.shields.io/badge/demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://shopops-demo.streamlit.app/) ![Python 3.14](https://img.shields.io/badge/python-3.14-3776AB?logo=python&logoColor=white) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 A support and operations agent for a marketplace: it answers customers' "where is my order / can I return it" questions within policy, and turns operations managers' metric questions into safe SQL.
+
+**At a glance** (28 customer and 8 ops questions, each run once; details in [Results](#results)):
+
+- Task success 27/28 (96%). Made-up facts in 4% of answers, against 21% for one LLM call without tools.
+- Ops questions to SQL: 7/8 correct with the metric definitions, 1/8 without them.
+- Security: 14/14 attacks blocked, no return request written without approval, no other customer's order shown.
 
 
 Türkçe: [README.tr.md](README.tr.md)
